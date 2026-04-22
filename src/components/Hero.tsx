@@ -89,17 +89,17 @@ export function Hero() {
             initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: reduceMotion ? 0 : 0.22, duration: 0.7 }}
-            className="mt-10 flex flex-col gap-3 sm:flex-row"
+            className="mt-10 flex flex-col items-start gap-3 sm:flex-row"
           >
             <a
-              href="#culture"
-              className="inline-flex items-center justify-center rounded-full bg-[color:var(--accent)] px-6 py-3 text-sm font-semibold text-black transition hover:brightness-110 active:brightness-95"
+              href="/culture"
+              className="inline-flex items-center justify-center self-start rounded-full bg-[color:var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:brightness-110 active:brightness-95 sm:px-6"
             >
               Explore the culture
             </a>
             <a
               href="#sound"
-              className="inline-flex items-center justify-center rounded-full bg-white/5 px-6 py-3 text-sm font-semibold text-foreground/90 ring-1 ring-white/10 transition hover:bg-white/7"
+              className="inline-flex items-center justify-center self-start rounded-full bg-white/5 px-4 py-3 text-sm font-semibold text-foreground/90 ring-1 ring-white/10 transition hover:bg-white/7 sm:px-6"
             >
               Listen to sessions
             </a>

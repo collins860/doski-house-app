@@ -1,20 +1,34 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useMemo, useState } from "react";
 
 const navLinks = [
-  { href: "#sound", label: "Sound" },
-  { href: "#culture", label: "Culture" },
-  { href: "#journal", label: "Journal" },
-  { href: "#experiences", label: "Experiences" },
-  { href: "#drops", label: "Drops" },
+  { href: "/", label: "Home" },
+  { href: "/sound", label: "Sound" },
+  { href: "/culture", label: "Culture" },
+  { href: "/journal", label: "Journal" },
+  { href: "/experiences", label: "Experiences" },
+  { href: "/drops", label: "Drops" },
 ] as const;
 
 export function NavBar() {
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
+
+  const getNavLinkClassName = (href: string, mobile = false) => {
+    const baseClassName = mobile
+      ? "rounded-2xl px-4 py-3 text-sm font-semibold ring-1 ring-transparent transition hover:bg-white/5 hover:ring-white/10"
+      : "text-sm font-medium transition hover:text-foreground";
+
+    return [
+      baseClassName,
+      pathname === href ? "text-[color:var(--accent)]" : mobile ? "text-foreground/85" : "text-foreground/70",
+    ].join(" ");
+  };
 
   const enter = useMemo(
     () => ({
@@ -67,13 +81,13 @@ export function NavBar() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-foreground/70 transition hover:text-foreground"
+              aria-current={pathname === l.href ? "page" : undefined}
+              className={getNavLinkClassName(l.href)}
             >
               {l.label}
             </Link>
           ))}
-          <motion.a
-            href="#sound"
+          <motion.div
             className="inline-flex items-center justify-center rounded-full bg-[color:var(--accent)] px-5 py-2 text-sm font-semibold text-black transition hover:brightness-110 active:brightness-95"
             initial={false}
             animate={
@@ -93,8 +107,10 @@ export function NavBar() {
                 : { duration: 2.2, ease: "easeInOut", repeat: Infinity }
             }
           >
-            Tune In
-          </motion.a>
+            <Link href="/sound" className="inline-flex h-full w-full items-center justify-center">
+              Tune In
+            </Link>
+          </motion.div>
         </nav>
 
         <button
@@ -142,13 +158,14 @@ export function NavBar() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-sm font-semibold text-foreground/85 ring-1 ring-transparent transition hover:bg-white/5 hover:ring-white/10"
+                  aria-current={pathname === l.href ? "page" : undefined}
+                  className={getNavLinkClassName(l.href, true)}
                 >
                   {l.label}
                 </Link>
               ))}
               <Link
-                href="#sound"
+                href="/sound"
                 onClick={() => setOpen(false)}
                 className="mt-1 inline-flex items-center justify-center rounded-2xl bg-[color:var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:brightness-110 active:brightness-95"
               >
@@ -161,4 +178,3 @@ export function NavBar() {
     </motion.header>
   );
 }
-

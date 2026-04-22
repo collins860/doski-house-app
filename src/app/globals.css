@@ -59,6 +59,13 @@ body > * {
   z-index: 1;
 }
 
+button,
+[type="button"],
+[type="submit"],
+[type="reset"] {
+  cursor: pointer;
+}
+
 ::selection {
   background: color-mix(in oklab, var(--accent) 45%, transparent);
 }
